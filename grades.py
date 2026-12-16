@@ -7,5 +7,12 @@ def average(grades):
 
 
 if __name__ == "__main__":
-    grades = list(map(int, input("Оценки через пробел: ").split()))
-    print(f"Средний балл: {average(grades):.2f}")
+    try:
+        grades = list(map(int, input("Оценки через пробел: ").split()))
+    except ValueError:
+        print("Введите целые числа")
+    else:
+        try:
+            print(f"Средний балл: {average(grades):.2f}")
+        except ValueError as error:
+            print(error)
