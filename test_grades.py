@@ -12,3 +12,12 @@ class AverageTest(unittest.TestCase):
 
     def test_one_grade(self):
         self.assertEqual(average([8]), 8)
+
+    def test_empty(self):
+        with self.assertRaises(ValueError):
+            average([])
+
+    def test_wrong_grade(self):
+        for grade in (-1, 11):
+            with self.assertRaises(ValueError):
+                average([7, grade])
