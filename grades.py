@@ -31,7 +31,7 @@ def main():
         return
 
     try:
-        print(f"Текущий средний балл: {average(grades):.2f}")
+        print(f"Текущий средний балл: {average(grades):.2f} из 10")
         if args.target is not None:
             grade = required_grade(grades, args.target)
             if grade is None:
