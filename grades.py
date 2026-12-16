@@ -13,6 +13,6 @@ if __name__ == "__main__":
         print("Введите целые числа")
     else:
         try:
-            print(f"Средний балл: {average(grades):.2f}")
+            print(f"Средний балл: {average(grades):.2f} из 10")
         except ValueError as error:
             print(error)
