@@ -1,15 +1,20 @@
 import argparse
 
 
-def average(grades):
+def validate_grades(grades):
     if not grades:
         raise ValueError("Введите хотя бы одну оценку")
     if any(grade < 0 or grade > 10 for grade in grades):
         raise ValueError("Оценки должны быть от 0 до 10")
+
+
+def average(grades):
+    validate_grades(grades)
     return sum(grades) / len(grades)
 
 
 def required_grade(grades, target):
+    validate_grades(grades)
     if not 0 <= target <= 10:
         raise ValueError("Целевой балл должен быть от 0 до 10")
 

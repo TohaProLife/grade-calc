@@ -39,3 +39,11 @@ class RequiredGradeTest(unittest.TestCase):
     def test_invalid_target(self):
         with self.assertRaises(ValueError):
             required_grade([7, 8], 11)
+
+    def test_negative_target(self):
+        with self.assertRaises(ValueError):
+            required_grade([7, 8], -1)
+
+    def test_invalid_grade(self):
+        with self.assertRaises(ValueError):
+            required_grade([8, 11], 8)
